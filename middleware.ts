@@ -27,7 +27,10 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  // Public routes
+  // Public routes — financing application form is open to the public
+  if (pathname.startsWith('/form')) {
+    return supabaseResponse
+  }
   if (pathname.startsWith('/login') || pathname.startsWith('/api/')) {
     if (user && pathname === '/login') {
       const profile = await supabase
